@@ -118,7 +118,8 @@ export async function seedSettingsNav() {
       }
 
       // 5. بررسی و به‌روزرسانی اطلاعات تماس رسمی شرکت
-      if (!doc.phone || doc.phone.includes("0917") || !doc.telefax) {
+      const docAny = doc as any;
+      if (!docAny.phone || docAny.phone.includes("0917") || !docAny.telefax) {
         console.log("[به‌روزرسانی] ثبت خطوط تلفن و تلفکس رسمی کارخانه...");
         updateData.phone = "061-53229528";
         updateData.telefax = "061-53229528";
@@ -127,7 +128,7 @@ export async function seedSettingsNav() {
         needsUpdate = true;
       }
 
-      if (!doc.email || doc.email.includes("gmail") || !doc.salesEmail) {
+      if (!docAny.email || docAny.email.includes("gmail") || !docAny.salesEmail) {
         console.log("[به‌روزرسانی] ثبت ۳ ایمیل سازمانی رسمی شرکت (info, sales, support)...");
         updateData.email = "info@hezarehkala.com";
         updateData.salesEmail = "sales@hezarehkala.com";
@@ -135,7 +136,7 @@ export async function seedSettingsNav() {
         needsUpdate = true;
       }
 
-      if (!doc.address || doc.address.includes("فرعی ۶") || !doc.postalCode) {
+      if (!docAny.address || docAny.address.includes("فرعی ۶") || !docAny.postalCode) {
         console.log("[به‌روزرسانی] ثبت آدرس جدید کارخانه، کد پستی و مشخصات مدیریت عامل...");
         updateData.address = "آبادان، کیلومتر ۵ جاده آبادان به اهواز، شهرک صنعتی شماره یک، خیابان اروند ۱، شرکت هزاره کالا دانش اروند";
         updateData.postalCode = "۶۳۱۵۷۷۴۹۸۷";

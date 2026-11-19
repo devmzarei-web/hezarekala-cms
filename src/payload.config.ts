@@ -19,6 +19,7 @@ import { Gallery } from './collections/Gallery'
 import { Team } from './collections/Team'
 import { HomeSections } from './collections/HomeSections'
 import { Certificates } from './collections/Certificates'
+import { Albums } from './collections/Albums'
 import { migrateProductCategories } from './migrate-categories'
 
 const filename = fileURLToPath(import.meta.url)
@@ -76,6 +77,7 @@ export default buildConfig({
     Team,
     HomeSections,
     Certificates,
+    Albums,
   ],
 
   editor: lexicalEditor(),
