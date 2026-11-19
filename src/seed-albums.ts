@@ -1,13 +1,33 @@
 import path from 'path'
 import fs from 'fs'
 import dotenv from 'dotenv'
+import { fileURLToPath } from 'url'
 
-dotenv.config({ path: path.resolve(process.cwd(), '.env.production') })
-dotenv.config({ path: path.resolve(process.cwd(), '.env.local') })
-dotenv.config({ path: path.resolve(process.cwd(), '.env') })
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
 
-import { getPayload } from 'payload'
-import configPromise from './payload.config'
+// Load environment variables before importing payload config
+const envPaths = [
+  path.resolve(process.cwd(), '.env.production'),
+  path.resolve(process.cwd(), '.env.local'),
+  path.resolve(process.cwd(), '.env'),
+  path.resolve(__dirname, '../.env.production'),
+  path.resolve(__dirname, '../.env.local'),
+  path.resolve(__dirname, '../.env'),
+]
+
+for (const envPath of envPaths) {
+  if (fs.existsSync(envPath)) {
+    dotenv.config({ path: envPath })
+  }
+}
+
+if (!process.env.PAYLOAD_SECRET) {
+  process.env.PAYLOAD_SECRET = 'This7Is7Hezareh7'
+}
+if (!process.env.DATABASE_URL) {
+  process.env.DATABASE_URL = 'mongodb://127.0.0.1:27017/hezarekala'
+}
 
 interface PhotoSeedDef {
   fileName: string
@@ -88,7 +108,11 @@ const ALBUM_PHOTOS: PhotoSeedDef[] = [
 async function seedAlbums() {
   console.log('🚀 آغاز سیدینگ آلبوم رویدادها در Payload CMS...')
 
-  const payload = await getPayload({ config: configPromise })
+  const { getPayload } = await import('payload')
+  const configModule = await import('./payload.config')
+  const config = configModule.default
+
+  const payload = await getPayload({ config })
   const cmsPublicMedia = path.resolve(process.cwd(), 'public/media')
 
   if (!fs.existsSync(cmsPublicMedia)) {
