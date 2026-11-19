@@ -75,7 +75,37 @@ export const Albums: CollectionConfig = {
     {
       name: 'videoUrl',
       type: 'text',
-      label: 'آدرس ویدیو یا کد امبد (آپارات / لینک مستقیم mp4 / یوتیوب)',
+      label: 'آدرس ویدیو اصلی یا کد امبد (آپارات / لینک مستقیم mp4 / یوتیوب)',
+    },
+    {
+      name: 'videoPoster',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'تصویر کاور اختصاصی ویدیو اصلی (اختیاری - در صورت خالی بودن از کاور آلبوم استفاده می‌شود)',
+    },
+    {
+      name: 'videos',
+      type: 'array',
+      label: 'ویدیوهای بیشتر رویداد (پشتیبانی از چند ویدیو همزمان)',
+      fields: [
+        {
+          name: 'title',
+          type: 'text',
+          label: 'عنوان و موضوع ویدیو',
+        },
+        {
+          name: 'videoUrl',
+          type: 'text',
+          required: true,
+          label: 'آدرس فایل ویدیو یا لینک مستقیم mp4 / آپارات',
+        },
+        {
+          name: 'poster',
+          type: 'upload',
+          relationTo: 'media',
+          label: 'تصویر کاور اختصاصی این ویدیو (اختیاری)',
+        },
+      ],
     },
     {
       name: 'photos',
