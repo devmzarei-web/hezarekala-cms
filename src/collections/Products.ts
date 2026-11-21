@@ -101,7 +101,7 @@ export const Products: CollectionConfig = {
   },
   admin: {
     useAsTitle: "title",
-    defaultColumns: ["title", "slug", "category", "isActive", "isFeatured", "order"],
+    defaultColumns: ["title", "productCode", "price", "category", "isActive", "isFeatured", "order"],
     group: "محصولات و پروژه‌ها",
     description: "مدیریت کاتالوگ محصولات صنعتی، دیزل ژنراتورها، پمپ‌ها و تجهیزات",
   },
@@ -135,6 +135,93 @@ export const Products: CollectionConfig = {
       label: "دسته‌بندی",
       admin: {
         description: "دسته‌بندی اصلی محصول را انتخاب کنید.",
+      },
+    },
+
+    /* ── بخش قیمت‌گذاری و شرایط تجاری ── */
+    {
+      name: "productCode",
+      type: "text",
+      label: "کد محصول / پارت‌نامبر سازنده",
+      admin: {
+        description: "مثلاً: 244441 یا 244542",
+      },
+    },
+    {
+      type: "row",
+      fields: [
+        {
+          name: "price",
+          type: "number",
+          label: "قیمت نهایی",
+          admin: {
+            description: "قیمت به عدد وارد شود (مثلاً: 1491600000)",
+            width: "50%",
+          },
+        },
+        {
+          name: "priceUnit",
+          type: "select",
+          label: "واحد قیمت",
+          defaultValue: "toman",
+          options: [
+            { label: "تومان (توصیه‌شده)", value: "toman" },
+            { label: "ریال", value: "rial" },
+            { label: "دلار ($)", value: "usd" },
+          ],
+          admin: {
+            width: "50%",
+          },
+        },
+      ],
+    },
+    {
+      type: "row",
+      fields: [
+        {
+          name: "callForPrice",
+          type: "checkbox",
+          label: "استعلام قیمت / تماس بگیرید (عدم نمایش قیمت عددی)",
+          defaultValue: false,
+          admin: {
+            width: "50%",
+          },
+        },
+        {
+          name: "priceIncludesVat",
+          type: "checkbox",
+          label: "قیمت با احتساب مالیات بر ارزش افزوده است",
+          defaultValue: true,
+          admin: {
+            width: "50%",
+          },
+        },
+      ],
+    },
+    {
+      name: "freeSetupCities",
+      type: "text",
+      label: "تست و راه‌اندازی رایگان در محل (اشانتیون)",
+      defaultValue: "آبادان و خرمشهر",
+      admin: {
+        description: "شهرهایی که شامل تست، روشن‌کردن و راه‌اندازی رایگان در محل هستند.",
+      },
+    },
+    {
+      name: "warranty",
+      type: "text",
+      label: "گارانتی و خدمات پس از فروش",
+      defaultValue: "گارانتی و خدمات پس از فروش شرکت ماشین‌سازی تبریز",
+      admin: {
+        description: "شرایط ضمانت‌نامه رسمی و خدمات پس از فروش.",
+      },
+    },
+    {
+      name: "commercialTerms",
+      type: "textarea",
+      label: "شرایط فروش، نصب و راه‌اندازی",
+      admin: {
+        description: "شرایط فونداسیون، کابل‌کشی، انشعاب گاز، باتری و مواد مصرفی.",
       },
     },
 

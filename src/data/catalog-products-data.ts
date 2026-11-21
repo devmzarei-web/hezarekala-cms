@@ -12,6 +12,14 @@ export interface ProductSeedItem {
   slug: string;
   category: "generators" | "gear-pumps" | "centrifugal" | "other";
   order: number;
+  productCode?: string;
+  price?: number;
+  priceUnit?: "toman" | "rial" | "usd";
+  callForPrice?: boolean;
+  priceIncludesVat?: boolean;
+  freeSetupCities?: string;
+  warranty?: string;
+  commercialTerms?: string;
   shortDescription: string;
   fullDescriptionParagraphs: string[];
   metaTitle: string;
@@ -27,6 +35,18 @@ export interface ProductSeedItem {
     isNumeric: boolean;
   }>;
 }
+
+export const GENERATOR_COMMERCIAL_TERMS = `۱. مالیات بر ارزش افزوده: کلیه قیمت‌های اعلام‌شده با احتساب مالیات و عوارض ارزش افزوده بوده و مبلغ آن در قیمت نهایی لحاظ شده است.
+
+۲. گارانتی و خدمات پس از فروش: کلیه دستگاه‌های فوق دارای گارانتی و خدمات پس از فروش شرکت ماشین‌سازی تبریز می‌باشند. خدمات گارانتی و پشتیبانی فنی مطابق شرایط ضمانت‌نامه رسمی شرکت ارائه می‌گردد.
+
+۳. تست و راه‌اندازی رایگان: خدمات تست، روشن‌کردن اولیه و راه‌اندازی دستگاه‌ها در محل خریدار، برای شهرهای آبادان و خرمشهر به‌صورت کاملاً رایگان (اشانتیون) توسط فروشنده ارائه می‌گردد.
+
+۴. شرایط نصب: کلیه اقدامات اجرایی و زیرساختی مربوط به نصب دستگاه، شامل آماده‌سازی محل، اجرای فونداسیون، جانمایی و استقرار دستگاه، کابل‌کشی، اتصالات برقی و مکانیکی، تأمین زیرساخت گاز برای مدل گازسوز و سایر ملزومات نصب، به همراه هزینه‌های مربوطه بر عهده خریدار می‌باشد.
+
+۵. باتری و مواد مصرفی: تأمین و خرید باتری، روغن موتور، مایع خنک‌کننده، سوخت و سایر مواد مصرفی موردنیاز جهت تست و راه‌اندازی، بر عهده خریدار بوده و هزینه آن‌ها در قیمت اعلام‌شده محاسبه نشده است.
+
+۶. شرایط انجام راه‌اندازی: انجام تست و راه‌اندازی رایگان منوط به تکمیل عملیات نصب و آماده‌سازی دستگاه و تأمین کلیه ملزومات و مواد مصرفی توسط خریدار می‌باشد.`;
 
 export const CATALOG_PRODUCTS: ProductSeedItem[] = [
   // ── 1. Generator: 3DN23G-40UFA (25 kVA) ──
@@ -139,132 +159,163 @@ export const CATALOG_PRODUCTS: ProductSeedItem[] = [
     ],
   },
 
-  // ── 4. Generator: 4DN44G-75UFA (50 kVA Diesel) ──
+  // ── 4. Generator: 4DN44G-75UFA (45/50 kVA Diesel) ──
   {
-    title: "موتور ژنراتور دیزلی ۵۰ کاوا موتورسازان (مدل 4DN44G-75UFA)",
+    title: "موتور ژنراتور دیزلی ۴۵ کاوا موتورسازان (مدل 4DN44G-75UFA با تابلو برق اتوماتیک)",
     slug: "generator-4dn44g-75ufa-50kva",
     category: "generators",
     order: 40,
+    productCode: "244441",
+    price: 1491600000,
+    priceUnit: "toman",
+    callForPrice: false,
+    priceIncludesVat: true,
+    freeSetupCities: "آبادان و خرمشهر",
+    warranty: "دارای گارانتی و خدمات پس از فروش رسمی شرکت ماشین‌سازی تبریز",
+    commercialTerms: GENERATOR_COMMERCIAL_TERMS,
     shortDescription:
-      "دیزل ژنراتور ۵۰ کاوا (۴۰ کیلووات) مجهز به موتور دیزل ۴ سیلندر موتورسازان MN440A-60GD، با رادیاتور فابریک و عملکرد پایدار در بارهای متناوب سنگین.",
+      "دیزل ژنراتور ۴۵ کاوا (توان اضطراری ۴۵ KVA) مجهز به موتور ۴ سیلندر موتورسازان تبریز با ژنراتور و تابلو برق اتوماتیک، رادیاتور فابریک و عملکرد فوق‌العاده پایدار.",
     fullDescriptionParagraphs: [
-      "دیزل ژنراتور صنعتی مدل 4DN44G-75UFA مجهز به موتور دیزل ۴ سیلندر تقویت‌شده موتورسازان مدل MN440A-60GD با کد قطعه ۳۱۲۴۴۵۵۰ است. این موتور حجم جابجایی ۴.۰۶ لیتر و ساختاری فوق‌العاده مقاوم در برابر فشارهای مکانیکی دارد.",
-      "توان نامی استندبای دستگاه ۵۰ کاوا (۴۰ کیلووات) و توان پرایم ۴۵ کاوا (۳۶ کیلووات) می‌باشد. مناسب کارخانجات، کارگاه‌های صنعتی، مجتمع‌های تجاری و تجهیزات بیمارستانی.",
+      "دیزل ژنراتور ردیف ۱۲ کارخانه‌ای مدل 4DN44G-75UFA (کد کالا: ۲۴۴۴۴۱) مجهز به موتور دیزل ۴ سیلندر تقویت‌شده موتورسازان مدل MN440A-60GD به همراه ژنراتور سنکرون براشلس و تابلو برق اتوماتیک اضطراری (ATS) است.",
+      "توان اضطراری (Standby) دستگاه ۴۵ کاوا می‌باشد. این موتور حجم جابجایی ۴.۰۶ لیتر و ساختاری فوق‌العاده مقاوم در برابر فشارهای مکانیکی دارد و برای کارخانجات، کارگاه‌های صنعتی، مجتمع‌های تجاری و تجهیزات حساس طراحی شده است.",
       "سیستم برق ۲۴ ولت به همراه دینام شارژر باتری، رادیاتور با راندمان بالا برای اقلیم‌های گرم و مرطوب جنوب کشور و کوپلینگ مستقیم صنعتی با هوزینگ SAE.",
     ],
-    metaTitle: "دیزل ژنراتور ۵۰ کاوا موتورسازان 4DN44G-75UFA | هزاره کالا",
+    metaTitle: "دیزل ژنراتور ۴۵ کاوا موتورسازان کد 244441 با تابلو اتوماتیک | هزاره کالا",
     metaDescription:
-      "دیزل ژنراتور ۵۰ کاوا با موتور موتورسازان MN440A-60GD، سیستم خنک‌کاری پیشرفته و شاسی مقاوم برای مصارف صنعتی دائم و اضطراری.",
-    isFeatured: false,
+      "قیمت و مشخصات فنی دیزل ژنراتور ۴۵ کاوا موتورسازان با ژنراتور و تابلو برق اتوماتیک کد ۲۴۴۴۴۱، تست و راه‌اندازی رایگان در آبادان و خرمشهر.",
+    isFeatured: true,
     isActive: false,
     specifications: [
-      { standardFeature: "kva", value: "50", unit: "kVA", isNumeric: true },
-      { standardFeature: "power", value: "40", unit: "kW", isNumeric: true },
+      { standardFeature: "kva", value: "45", unit: "kVA", isNumeric: true },
+      { standardFeature: "power", value: "36", unit: "kW", isNumeric: true },
       { standardFeature: "engineModel", value: "موتورسازان تبریز MN440A-60GD (کد قطعه: 31244550)", isNumeric: false },
       { standardFeature: "speed", value: "1500", unit: "RPM", isNumeric: true },
       { standardFeature: "coolingType", value: "آب‌خنک با رادیاتور گرمسیری مدار بسته", isNumeric: false },
       { standardFeature: "weight", value: "950", unit: "kg", isNumeric: true },
+      { standardFeature: "custom", customLabel: "کد محصول / سفارش", value: "244441", isNumeric: false },
+      { standardFeature: "custom", customLabel: "شرح تجهیزات", value: "موتور ۴۵ KVA با ژنراتور و تابلو برق اتوماتیک", isNumeric: false },
+      { standardFeature: "custom", customLabel: "توان اضطراری (Standby)", value: "45", unit: "kVA", isNumeric: true },
       { standardFeature: "custom", customLabel: "کد سفارش ژنراتور اتوماتیک", value: "31244441", isNumeric: false },
-      { standardFeature: "custom", customLabel: "کد سفارش ژنراتور دستی", value: "31244440", isNumeric: false },
-      { standardFeature: "custom", customLabel: "توان دائم (Prime Power)", value: "45", unit: "kVA", isNumeric: true },
       { standardFeature: "custom", customLabel: "تعداد سیلندر و آرایش", value: "۴ سیلندر خطی", isNumeric: false },
       { standardFeature: "custom", customLabel: "حجم جابجایی موتور", value: "4.06", unit: "L", isNumeric: true },
       { standardFeature: "custom", customLabel: "ظرفیت باک سوخت", value: "100", unit: "L", isNumeric: true },
       { standardFeature: "custom", customLabel: "ابعاد دستگاه (L x W x H)", value: "1750 x 800 x 1300", unit: "mm", isNumeric: false },
-      { standardFeature: "custom", customLabel: "وضعیت تأمین و تحویل", value: "قابل سفارش / ساخت سفارشی", isNumeric: false },
+      { standardFeature: "custom", customLabel: "وضعیت تأمین و تحویل", value: "تحویل کارخانه / انبار هزاره کالا", isNumeric: false },
     ],
   },
 
-  // ── 5. Generator: 4GTI44G-70UFA (50 kVA Gas - In Stock) ──
+  // ── 5. Generator: 4GTI44G-70UFA (55 kVA Gas - In Stock) ──
   {
-    title: "موتور ژنراتور گازسوز توربوشارژ ۵۰ کاوا موتورسازان (مدل 4GTI44G-70UFA)",
+    title: "موتور ژنراتور گازسوز ۵۵ کاوا موتورسازان (مدل 4GTI44G-70UFA با تابلو برق اتوماتیک)",
     slug: "generator-4gti44g-70ufa-50kva-gas",
     category: "generators",
     order: 50,
+    productCode: "244542",
+    price: 2428800000,
+    priceUnit: "toman",
+    callForPrice: false,
+    priceIncludesVat: true,
+    freeSetupCities: "آبادان و خرمشهر",
+    warranty: "دارای گارانتی و خدمات پس از فروش رسمی شرکت ماشین‌سازی تبریز",
+    commercialTerms: GENERATOR_COMMERCIAL_TERMS,
     shortDescription:
-      "ژنراتور گازسوز ۵۰ کاوا (۴۰ کیلووات) مجهز به موتور گازسوز توربوشارژ و اینترکولر موتورسازان MTI440A-70GN (کد انبار ۲۴۴۵۴۲)، موجود و آماده تحویل فوری از انبار هزاره کالا.",
+      "ژنراتور پایه گازسوز ۵۵ کاوا (موتور گازسوز ۵۰ KVA با ژنراتور و تابلو برق اتوماتیک، کد کالا ۲۴۴۵۴۲)، توربوشارژ اینترکولر، موجود و آماده تحویل فوری از انبار هزاره کالا.",
     fullDescriptionParagraphs: [
-      "موتور ژنراتور توربوشارژ پایه گازسوز مدل 4GTI44G-70UFA مجهز به موتور قدرتمند ۴ سیلندر توربوشارژ همراه با اینترکولر (Turbocharged & Intercooled) موتورسازان تبریز مدل MTI440A-70GN با کد کارخانه‌ای ۳۱۲۴۴۵۳۵ است. این دستگاه با کد فاکتور رسمی ۲۴۴۵۴۲ مستقیماً در انبار ۸۵۴ شرکت هزاره کالا دانش اروند موجود بوده و امکان تحویل فوری به صنایع متقاضی را دارد.",
-      "بهره‌گیری از سیستم توربوشارژ همراه با خنک‌کننده میانی هوا (Intercooler) سبب احتراق فوق‌العاده کامل گاز و دستیابی به توان ۵۰ کاوا (۴۰ کیلووات اضطراری) و ۴۵ کاوا (۳۶ کیلووات دائم) با کمترین مصرف سوخت گاز طبیعی شده است.",
-      "دستگاه دارای سیستم مدیریت پاشش و کنترل الکترونیکی دقیق، عایق‌بندی صوتی عالی، آلترناتور سنکرون براشلس ۴۰۰ ولت ۳ فاز با عایق کلاس H و رادیاتور گرمسیری هوی‌دیوتی می‌باشد.",
-      "شاسی تقویت‌شده دستگاه وزنی معادل ۱۰۹۵ کیلوگرم داشته و تمامی مدارات حفاظتی فشار روغن، دمای آب، فرکانس و اضافه بار به صورت اتوماتیک پایش می‌گردند.",
+      "موتور ژنراتور توربوشارژ پایه گازسوز ردیف ۹ کارخانه‌ای مدل 4GTI44G-70UFA (کد کالا: ۲۴۴۵۴۲) مجهز به موتور قدرتمند ۴ سیلندر گازسوز توربوشارژ همراه با اینترکولر (MTI440A-70GN) با ژنراتور سنکرون و تابلو برق اتوماتیک اضطراری است.",
+      "توان اضطراری (Standby) دستگاه ۵۵ کاوا است. این دستگاه مستقیماً در انبار ۸۵۴ شرکت هزاره کالا دانش اروند موجود بوده و آماده تحویل آنی به پروژه‌ها، کارخانجات و مجتمع‌ها می‌باشد.",
+      "بهره‌گیری از سیستم توربوشارژ همراه با خنک‌کننده میانی هوا (Intercooler) سبب احتراق کامل گاز شهری یا CNG و دستیابی به توان پایدار با کمترین مصرف سوخت و آلایندگی گردیده است.",
     ],
-    metaTitle: "ژنراتور گازسوز ۵۰ کاوا موتورسازان 4GTI44G | تحویل فوری",
+    metaTitle: "ژنراتور گازسوز ۵۵ کاوا موتورسازان کد 244542 | تحویل فوری هزاره کالا",
     metaDescription:
-      "ژنراتور گازسوز ۵۰ کاوا توربو اینترکولر با موتور موتورسازان MTI440A-70GN کد ۲۴۴۵۴۲، موجود در انبار هزاره کالا، تحویل فوری همراه با گارانتی رسمی.",
+      "قیمت و مشخصات فنی ژنراتور گازسوز ۵۵ کاوا موتورسازان با تابلو اتوماتیک کد ۲۴۴۵۴۲، تحویل فوری همراه با گارانتی و راه‌اندازی رایگان در آبادان و خرمشهر.",
     isFeatured: true,
     isActive: false, // Draft mode per mandate
     specifications: [
-      { standardFeature: "kva", value: "50", unit: "kVA", isNumeric: true },
-      { standardFeature: "power", value: "40", unit: "kW", isNumeric: true },
-      { standardFeature: "engineModel", value: "موتورسازان تبریز MTI440A-70GN توربو اینترکولر (کد قطعه: 31244535)", isNumeric: false },
+      { standardFeature: "kva", value: "55", unit: "kVA", isNumeric: true },
+      { standardFeature: "power", value: "44", unit: "kW", isNumeric: true },
+      { standardFeature: "engineModel", value: "موتورسازان تبریز MTI440A-70GN گازسوز توربو اینترکولر (کد: 31244535)", isNumeric: false },
       { standardFeature: "speed", value: "1500", unit: "RPM", isNumeric: true },
       { standardFeature: "coolingType", value: "آب‌خنک با رادیاتور هوی‌دیوتی و اینترکولر هوا به هوا", isNumeric: false },
       { standardFeature: "weight", value: "1095", unit: "kg", isNumeric: true },
+      { standardFeature: "custom", customLabel: "کد محصول / انبار", value: "244542", isNumeric: false },
+      { standardFeature: "custom", customLabel: "شرح تجهیزات", value: "موتور گازسوز ۵۰ KVA با ژنراتور و تابلو برق اتوماتیک", isNumeric: false },
+      { standardFeature: "custom", customLabel: "توان اضطراری (Standby)", value: "55", unit: "kVA", isNumeric: true },
       { standardFeature: "custom", customLabel: "کد سفارش ژنراتور اتوماتیک", value: "31244542", isNumeric: false },
-      { standardFeature: "custom", customLabel: "کد سفارش ژنراتور دستی", value: "31244544", isNumeric: false },
-      { standardFeature: "custom", customLabel: "کد فاکتور رسمی / انبار", value: "244542 (انبار ۸۵۴ هزاره کالا)", isNumeric: false },
       { standardFeature: "custom", customLabel: "وضعیت تأمین و تحویل", value: "موجود در انبار هزاره کالا (تحویل فوری)", isNumeric: false },
-      { standardFeature: "custom", customLabel: "نوع تنفس و تقویت هوا", value: "توربوشارژر و خنک‌کننده میانی (Turbocharged & Intercooled)", isNumeric: false },
-      { standardFeature: "custom", customLabel: "توان دائم (Prime Power)", value: "45", unit: "kVA", isNumeric: true },
       { standardFeature: "custom", customLabel: "تعداد سیلندر و آرایش", value: "۴ سیلندر خطی گازسوز", isNumeric: false },
       { standardFeature: "custom", customLabel: "حجم جابجایی موتور", value: "4.06", unit: "L", isNumeric: true },
       { standardFeature: "custom", customLabel: "ابعاد دستگاه (L x W x H)", value: "1850 x 850 x 1350", unit: "mm", isNumeric: false },
     ],
   },
 
-  // ── 6. Generator: 4DT56G-85UFA (63 kVA) ──
+  // ── 6. Generator: 4DT56G-85UFA (60 kVA) ──
   {
-    title: "موتور ژنراتور دیزلی توربوشارژ ۶۳ کاوا موتورسازان (مدل 4DT56G-85UFA)",
+    title: "موتور ژنراتور دیزلی ۶۰ کاوا موتورسازان (مدل 4DT56G-85UFA با تابلو برق اتوماتیک)",
     slug: "generator-4dt56g-85ufa-63kva",
     category: "generators",
     order: 60,
+    productCode: "244558",
+    price: 1569480000,
+    priceUnit: "toman",
+    callForPrice: false,
+    priceIncludesVat: true,
+    freeSetupCities: "آبادان و خرمشهر",
+    warranty: "دارای گارانتی و خدمات پس از فروش رسمی شرکت ماشین‌سازی تبریز",
+    commercialTerms: GENERATOR_COMMERCIAL_TERMS,
     shortDescription:
-      "دیزل ژنراتور توربوشارژ ۶۳ کاوا (۵۰.۴ کیلووات) مجهز به موتور دیزل ۴ سیلندر موتورسازان MT440A-75GD، قدرت و شتاب بالا برای استارت بارهای سلفی سنگین.",
+      "دیزل ژنراتور ۶۰ کاوا (توان اضطراری ۶۰ KVA) مجهز به موتور دیزل ۴ سیلندر توربوشارژ موتورسازان با ژنراتور و تابلو برق اتوماتیک (کد کالا: ۲۴۴۵۵۸).",
     fullDescriptionParagraphs: [
-      "دیزل ژنراتور مدل 4DT56G-85UFA مجهز به موتور دیزل ۴ سیلندر توربوشارژ موتورسازان تبریز مدل MT440A-75GD (کد قطعه ۳۱۲۴۴۵۴۱) است. این دستگاه با تقویت توربوشارژر به توان اضطراری ۶۳ کاوا (۵۰.۴ کیلووات) و توان پرایم ۵۶.۵ کاوا (۴۵.۲ کیلووات) دست یافته است.",
-      "موتور توربوشارژ با گشتاور بالا در دورهای کاری، تحمل عالی در پذیرش ناگهانی بارهای الکتروموتوری (Load Step) را بدون افت فرکانس و ولتاژ تضمین می‌کند.",
+      "دیزل ژنراتور ردیف ۱۵ کارخانه‌ای مدل 4DT56G-85UFA (کد کالا: ۲۴۴۵۵۸) مجهز به موتور دیزل ۴ سیلندر توربوشارژ موتورسازان تبریز مدل MT440A-75GD با ژنراتور سنکرون و تابلو برق اتوماتیک است.",
+      "توان اضطراری (Standby) دستگاه ۶۰ کاوا است. موتور توربوشارژ با گشتاور بالا در دورهای کاری، تحمل عالی در پذیرش ناگهانی بارهای الکتروموتوری سنگین را بدون افت فرکانس و ولتاژ تضمین می‌کند.",
       "سیستم خنک‌کننده مداربسته با پروانه دمنده قوی، مخزن سوخت ۱۲۰ لیتری و شاسی صلب مجهز به لرزه‌گیرهای ارتعاشی صنعتی.",
     ],
-    metaTitle: "دیزل ژنراتور توربوشارژ ۶۳ کاوا موتورسازان 4DT56G-85UFA | هزاره کالا",
+    metaTitle: "دیزل ژنراتور ۶۰ کاوا موتورسازان کد 244558 با تابلو اتوماتیک | هزاره کالا",
     metaDescription:
-      "دیزل ژنراتور ۶۳ کاوا توربوشارژ مجهز به موتور موتورسازان MT440A-75GD، توان خروجی پایدار، مصرف سوخت بهینه و استانداردهای صنعتی.",
+      "قیمت دیزل ژنراتور ۶۰ کاوا موتورسازان با ژنراتور و تابلو اتوماتیک کد ۲۴۴۵۵۸، گارانتی رسمی ماشین‌سازی تبریز و راه‌اندازی رایگان.",
     isFeatured: false,
     isActive: false,
     specifications: [
-      { standardFeature: "kva", value: "63", unit: "kVA", isNumeric: true },
-      { standardFeature: "power", value: "50.4", unit: "kW", isNumeric: true },
+      { standardFeature: "kva", value: "60", unit: "kVA", isNumeric: true },
+      { standardFeature: "power", value: "48", unit: "kW", isNumeric: true },
       { standardFeature: "engineModel", value: "موتورسازان تبریز MT440A-75GD توربوشارژ (کد قطعه: 31244541)", isNumeric: false },
       { standardFeature: "speed", value: "1500", unit: "RPM", isNumeric: true },
       { standardFeature: "coolingType", value: "آب‌خنک با رادیاتور گرمسیری مدار بسته", isNumeric: false },
       { standardFeature: "weight", value: "950", unit: "kg", isNumeric: true },
+      { standardFeature: "custom", customLabel: "کد محصول / سفارش", value: "244558", isNumeric: false },
+      { standardFeature: "custom", customLabel: "شرح تجهیزات", value: "موتور ۶۰ KVA با ژنراتور و تابلو برق اتوماتیک", isNumeric: false },
+      { standardFeature: "custom", customLabel: "توان اضطراری (Standby)", value: "60", unit: "kVA", isNumeric: true },
       { standardFeature: "custom", customLabel: "کد سفارش ژنراتور اتوماتیک", value: "31244558", isNumeric: false },
-      { standardFeature: "custom", customLabel: "کد سفارش ژنراتور دستی", value: "31244557", isNumeric: false },
-      { standardFeature: "custom", customLabel: "توان دائم (Prime Power)", value: "56.5", unit: "kVA", isNumeric: true },
       { standardFeature: "custom", customLabel: "تعداد سیلندر و سیستم تنفس", value: "۴ سیلندر خطی توربوشارژ", isNumeric: false },
       { standardFeature: "custom", customLabel: "حجم جابجایی موتور", value: "4.06", unit: "L", isNumeric: true },
       { standardFeature: "custom", customLabel: "ظرفیت باک سوخت", value: "120", unit: "L", isNumeric: true },
       { standardFeature: "custom", customLabel: "ابعاد دستگاه (L x W x H)", value: "1750 x 800 x 1300", unit: "mm", isNumeric: false },
-      { standardFeature: "custom", customLabel: "وضعیت تأمین و تحویل", value: "قابل سفارش / ساخت سفارشی", isNumeric: false },
     ],
   },
 
   // ── 7. Generator: 4DTI71G-130UFA (80 kVA) ──
   {
-    title: "موتور ژنراتور دیزلی توربو اینترکولر ۸۰ کاوا موتورسازان (مدل 4DTI71G-130UFA)",
+    title: "موتور ژنراتور دیزلی ۸۰ کاوا موتورسازان (مدل 4DTI71G-130UFA با تابلو برق اتوماتیک)",
     slug: "generator-4dti71g-130ufa-80kva",
     category: "generators",
     order: 70,
+    productCode: "400438",
+    price: 1838760000,
+    priceUnit: "toman",
+    callForPrice: false,
+    priceIncludesVat: true,
+    freeSetupCities: "آبادان و خرمشهر",
+    warranty: "دارای گارانتی و خدمات پس از فروش رسمی شرکت ماشین‌سازی تبریز",
+    commercialTerms: GENERATOR_COMMERCIAL_TERMS,
     shortDescription:
-      "دیزل ژنراتور توربو اینترکولر ۸۰ کاوا (۶۴ کیلووات) مجهز به موتور دیزل ۴ سیلندر موتورسازان MTI440C-100GD، با راندمان حرارتی بالا و باک ۱۴۰ لیتری.",
+      "دیزل ژنراتور توربو اینترکولر ۸۰ کاوا (توان اضطراری ۸۰ KVA) مجهز به موتور دیزل ۴ سیلندر موتورسازان با ژنراتور و تابلو برق اتوماتیک (کد کالا: ۴۰۰۴۳۸).",
     fullDescriptionParagraphs: [
-      "دیزل ژنراتور مدل 4DTI71G-130UFA از پیشرفته‌ترین موتورهای ۴ سیلندر خطی موتورسازان تبریز یعنی مدل MTI440C-100GD (کد قطعه ۳۱۴۰۰۴۳۴) بهره می‌برد. این دستگاه مجهز به توربوشارژر و خنک‌کننده هوا به هوای اینترکولر است.",
-      "توان اضطراری ۸۰ کاوا (۶۴ کیلووات) و توان پرایم ۷۲ کاوا (۵۷.۶ کیلووات) دستگاه را برای مصارف حساس کارگاهی، صنایع بسته‌بندی، سردخانه‌ها و بیمارستان‌های محلی بسیار پرکاربرد ساخته است.",
+      "دیزل ژنراتور ردیف ۱۸ کارخانه‌ای مدل 4DTI71G-130UFA (کد کالا: ۴۰۰۴۳۸) مجهز به موتور پیشرفته ۴ سیلندر توربو اینترکولر موتورسازان تبریز مدل MTI440C-100GD با ژنراتور سنکرون و تابلو اتوماتیک اضطراری است.",
+      "توان اضطراری دستگاه ۸۰ کاوا (۶۴ کیلووات) می‌باشد. مناسب کارگاه‌های صنعتی، صنایع بسته‌بندی، سردخانه‌ها، بیمارستان‌ها و مراکز صنعتی.",
       "آلترناتور کلاس H با درجه حفاظت صنعتی، تابلو کنترل میکروپروسسوری پیشرفته، شاسی فولادی با وزن ۱۱۹۵ کیلوگرم و باک یکپارچه ۱۴۰ لیتری.",
     ],
-    metaTitle: "دیزل ژنراتور ۸۰ کاوا موتورسازان 4DTI71G-130UFA | هزاره کالا",
+    metaTitle: "دیزل ژنراتور ۸۰ کاوا موتورسازان کد 400438 با تابلو اتوماتیک | هزاره کالا",
     metaDescription:
-      "مشخصات فنی دیزل ژنراتور ۸۰ کاوا توربو اینترکولر موتورسازان MTI440C-100GD، عملکرد عالی در شرایط آب و هوایی دشوار و راندمان الکتریکی بالا.",
+      "مشخصات فنی و قیمت دیزل ژنراتور ۸۰ کاوا موتورسازان با تابلو برق اتوماتیک کد ۴۰۰۴۳۸، تست و راه‌اندازی رایگان در آبادان و خرمشهر.",
     isFeatured: false,
     isActive: false,
     specifications: [
@@ -274,33 +325,41 @@ export const CATALOG_PRODUCTS: ProductSeedItem[] = [
       { standardFeature: "speed", value: "1500", unit: "RPM", isNumeric: true },
       { standardFeature: "coolingType", value: "آب‌خنک با رادیاتور گرمسیری و اینترکولر", isNumeric: false },
       { standardFeature: "weight", value: "1195", unit: "kg", isNumeric: true },
+      { standardFeature: "custom", customLabel: "کد محصول / سفارش", value: "400438", isNumeric: false },
+      { standardFeature: "custom", customLabel: "شرح تجهیزات", value: "موتور ۸۰ KVA با ژنراتور و تابلو برق اتوماتیک", isNumeric: false },
+      { standardFeature: "custom", customLabel: "توان اضطراری (Standby)", value: "80", unit: "kVA", isNumeric: true },
       { standardFeature: "custom", customLabel: "کد سفارش ژنراتور اتوماتیک", value: "31400438", isNumeric: false },
-      { standardFeature: "custom", customLabel: "کد سفارش ژنراتور دستی", value: "31400435", isNumeric: false },
-      { standardFeature: "custom", customLabel: "توان دائم (Prime Power)", value: "72", unit: "kVA", isNumeric: true },
       { standardFeature: "custom", customLabel: "تعداد سیلندر و سیستم تنفس", value: "۴ سیلندر خطی توربو اینترکولر", isNumeric: false },
       { standardFeature: "custom", customLabel: "حجم جابجایی موتور", value: "4.06", unit: "L", isNumeric: true },
       { standardFeature: "custom", customLabel: "ظرفیت باک سوخت", value: "140", unit: "L", isNumeric: true },
       { standardFeature: "custom", customLabel: "ابعاد دستگاه (L x W x H)", value: "1900 x 850 x 1400", unit: "mm", isNumeric: false },
-      { standardFeature: "custom", customLabel: "وضعیت تأمین و تحویل", value: "قابل سفارش / ساخت سفارشی", isNumeric: false },
     ],
   },
 
   // ── 8. Generator: 6DT89G-150UFA (110 kVA) ──
   {
-    title: "موتور ژنراتور دیزلی ۶ سیلندر ۱۱۰ کاوا موتورسازان (مدل 6DT89G-150UFA)",
+    title: "موتور ژنراتور دیزلی ۱۱۰ کاوا ۶ سیلندر موتورسازان (مدل 6DT89G-150UFA با تابلو برق اتوماتیک)",
     slug: "generator-6dt89g-150ufa-110kva",
     category: "generators",
     order: 80,
+    productCode: "600645",
+    price: 2174040000,
+    priceUnit: "toman",
+    callForPrice: false,
+    priceIncludesVat: true,
+    freeSetupCities: "آبادان و خرمشهر",
+    warranty: "دارای گارانتی و خدمات پس از فروش رسمی شرکت ماشین‌سازی تبریز",
+    commercialTerms: GENERATOR_COMMERCIAL_TERMS,
     shortDescription:
-      "دیزل ژنراتور ۶ سیلندر ۱۱۰ کاوا (۸۸ کیلووات) مجهز به موتور دیزل توربوشارژ ۶ لیتری موتورسازان MT660A-130GD، توان پایدار و مداوم برای صنایع سنگین و خطوط تولید.",
+      "دیزل ژنراتور سنگین ۱۱۰ کاوا (توان اضطراری ۱۱۰ KVA) مجهز به موتور دیزل ۶ سیلندر ۶ لیتری موتورسازان با ژنراتور و تابلو برق اتوماتیک (کد کالا: ۶۰۰۶۴۵).",
     fullDescriptionParagraphs: [
-      "دیزل ژنراتور پرقدرت مدل 6DT89G-150UFA از موتور دیزل سنگین ۶ سیلندر خطی توربوشارژ موتورسازان تبریز مدل MT660A-130GD (کد قطعه ۳۱۶۰۰۶۳۸) بهره می‌برد. حجم موتور ۶.۰ لیتر بوده و نیروی مکانیکی پایدار و بدون لرزشی را تأمین می‌نماید.",
-      "دستگاه توانایی تولید توان اضطراری ۱۱۰ کاوا (۸۸ کیلووات) و توان پرایم ۱۰۰ کاوا (۸۰ کیلووات) در دور ۱۵۰۰ RPM را داراست.",
+      "دیزل ژنراتور ردیف ۲۱ کارخانه‌ای مدل 6DT89G-150UFA (کد کالا: ۶۰۰۶۴۵) از موتور سنگین ۶ سیلندر خطی توربوشارژ موتورسازان تبریز مدل MT660A-130GD به همراه ژنراتور سنکرون و تابلو برق اتوماتیک بهره می‌برد.",
+      "توان اضطراری دستگاه ۱۱۰ کاوا (۸۸ کیلووات) است. حجم موتور ۶.۰ لیتر بوده و نیروی مکانیکی پایدار و بدون لرزشی را برای صنایع نفت و گاز و خطوط تولید مستمر تأمین می‌نماید.",
       "مجهز به باک گازوئیل ۱۸۰ لیتری در داخل شاسی، لرزه‌گیرهای هیدرولیکی-لاستیکی، عایق‌بندی کامل سیم‌پیچی‌های ژنراتور با رزین وکیوم و سیستم حفاظت الکترونیکی پیشرفته.",
     ],
-    metaTitle: "دیزل ژنراتور ۶ سیلندر ۱۱۰ کاوا موتورسازان 6DT89G-150UFA | هزاره کالا",
+    metaTitle: "دیزل ژنراتور ۱۱۰ کاوا موتورسازان کد 600645 با تابلو اتوماتیک | هزاره کالا",
     metaDescription:
-      "دیزل ژنراتور سنگین ۱۱۰ کاوا با موتور ۶ سیلندر توربو موتورسازان مدل MT660A-130GD، پایداری فوق‌العاده در بارهای طولانی‌مدت و صنایع نفت و گاز.",
+      "مشخصات فنی و قیمت دیزل ژنراتور ۱۱۰ کاوا ۶ سیلندر موتورسازان با ژنراتور و تابلو اتوماتیک کد ۶۰۰۶۴۵، گارانتی و تست رایگان در آبادان و خرمشهر.",
     isFeatured: false,
     isActive: false,
     specifications: [
@@ -310,33 +369,41 @@ export const CATALOG_PRODUCTS: ProductSeedItem[] = [
       { standardFeature: "speed", value: "1500", unit: "RPM", isNumeric: true },
       { standardFeature: "coolingType", value: "آب‌خنک با رادیاتور گرمسیری هوی‌دیوتی مدار بسته", isNumeric: false },
       { standardFeature: "weight", value: "1355", unit: "kg", isNumeric: true },
+      { standardFeature: "custom", customLabel: "کد محصول / سفارش", value: "600645", isNumeric: false },
+      { standardFeature: "custom", customLabel: "شرح تجهیزات", value: "موتور ۱۱۰ KVA با ژنراتور و تابلو برق اتوماتیک", isNumeric: false },
+      { standardFeature: "custom", customLabel: "توان اضطراری (Standby)", value: "110", unit: "kVA", isNumeric: true },
       { standardFeature: "custom", customLabel: "کد سفارش ژنراتور اتوماتیک", value: "31600645", isNumeric: false },
-      { standardFeature: "custom", customLabel: "کد سفارش ژنراتور دستی", value: "31600646", isNumeric: false },
-      { standardFeature: "custom", customLabel: "توان دائم (Prime Power)", value: "100", unit: "kVA", isNumeric: true },
       { standardFeature: "custom", customLabel: "تعداد سیلندر و سیستم تنفس", value: "۶ سیلندر خطی توربوشارژ", isNumeric: false },
       { standardFeature: "custom", customLabel: "حجم جابجایی موتور", value: "6.0", unit: "L", isNumeric: true },
       { standardFeature: "custom", customLabel: "ظرفیت باک سوخت", value: "180", unit: "L", isNumeric: true },
       { standardFeature: "custom", customLabel: "ابعاد دستگاه (L x W x H)", value: "2200 x 950 x 1500", unit: "mm", isNumeric: false },
-      { standardFeature: "custom", customLabel: "وضعیت تأمین و تحویل", value: "قابل سفارش / ساخت سفارشی", isNumeric: false },
     ],
   },
 
   // ── 9. Generator: 6DTI115G-200UFA (135 kVA - In Stock) ──
   {
-    title: "موتور ژنراتور دیزلی ۶ سیلندر ۱۳۵ کاوا موتورسازان (مدل 6DTI115G-200UFA)",
+    title: "موتور ژنراتور دیزلی ۱۳۵ کاوا ۶ سیلندر موتورسازان (مدل 6DTI115G-200UFA با تابلو برق اتوماتیک)",
     slug: "generator-6dti115g-200ufa-135kva",
     category: "generators",
     order: 90,
+    productCode: "600659",
+    price: 2703360000,
+    priceUnit: "toman",
+    callForPrice: false,
+    priceIncludesVat: true,
+    freeSetupCities: "آبادان و خرمشهر",
+    warranty: "دارای گارانتی و خدمات پس از فروش رسمی شرکت ماشین‌سازی تبریز",
+    commercialTerms: GENERATOR_COMMERCIAL_TERMS,
     shortDescription:
-      "دیزل ژنراتور ۱۳۵ کاوا (۱۰۸ کیلووات) مجهز به موتور دیزل ۶ سیلندر توربو اینترکولر موتورسازان MTI660A-163GD (کد انبار ۶۰۰۶۵۲)، موجود و آماده تحویل فوری از انبار هزاره کالا.",
+      "دیزل ژنراتور قدرتمند ۱۳۵ کاوا (توان اضطراری ۱۳۵ KVA) مجهز به موتور دیزل ۶ سیلندر توربو اینترکولر با ژنراتور و تابلو برق اتوماتیک (کد کالا: ۶۰۰۶۵۹).",
     fullDescriptionParagraphs: [
-      "دیزل ژنراتور فوق‌العاده قدرتمند مدل 6DTI115G-200UFA مجهز به موتور دیزل ۶ سیلندر توربو اینترکولر (Turbocharged & Intercooled) موتورسازان تبریز مدل MTI660A-163GD با کد قطعه ۳۱۶۰۰۶۵۲ است. این دستگاه با کد فاکتور رسمی ۶۰۰۶۵۲ مستقیماً در انبار ۸۵۴ شرکت هزاره کالا دانش اروند انبارش شده و آماده تحویل آنی به پروژه‌های صنعتی و نیروگاهی می‌باشد.",
-      "توان نامی استندبای دستگاه ۱۳۵ کاوا (۱۰۸ کیلووات) و توان دائم‌کار (Prime) آن ۱۲۲ کاوا (۹۷.۶ کیلووات) است. این موتور ۶ سیلندر با حجم ۶.۰ لیتر و سیستم پیشرفته سوخت‌رسانی، بالاترین سطح اطمینان را برای تأمین برق کارخانجات، معادن و صنایع نفت و پتروشیمی به ارمغان می‌آورد.",
-      "دستگاه دارای آلترناتور سنکرون ۴ پل کلاس H با رگولاتور ولتاژ خودکار AVR، شاسی هوی‌دیوتی صنعتی با باک ۲۲۰ لیتری، لرزه‌گیرهای جذب ارتعاش و تابلو میکروپروسسوری با مانیتورینگ پارامترهای موتور و ژنراتور است.",
+      "دیزل ژنراتور ردیف ۲۴ کارخانه‌ای مدل 6DTI115G-200UFA (کد کالا: ۶۰۰۶۵۹) مجهز به موتور دیزل ۶ سیلندر توربو اینترکولر موتورسازان تبریز مدل MTI660A-163GD به همراه ژنراتور سنکرون و تابلو برق اتوماتیک است.",
+      "توان اضطراری دستگاه ۱۳۵ کاوا (۱۰۸ کیلووات) می‌باشد. این دستگاه در انبار ۸۵۴ شرکت هزاره کالا موجود بوده و بالاترین سطح اطمینان را برای صنایع نفت، گاز، پتروشیمی و معادن به ارمغان می‌آورد.",
+      "دستگاه دارای آلترناتور سنکرون ۴ پل کلاس H با رگولاتور ولتاژ خودکار AVR، شاسی هوی‌دیوتی با باک ۲۲۰ لیتری، لرزه‌گیرهای جذب ارتعاش و تابلو مانیتورینگ پارامترها است.",
     ],
-    metaTitle: "دیزل ژنراتور ۱۳۵ کاوا موتورسازان 6DTI115G | تحویل فوری",
+    metaTitle: "دیزل ژنراتور ۱۳۵ کاوا موتورسازان کد 600659 با تابلو اتوماتیک | هزاره کالا",
     metaDescription:
-      "دیزل ژنراتور ۶ سیلندر ۱۳۵ کاوا موتورسازان مدل MTI660A-163GD کد ۶۰۰۶۵۲، موجود در انبار هزاره کالا، تحویل فوری همراه با خدمات نصب و راه‌اندازی.",
+      "قیمت و مشخصات فنی دیزل ژنراتور ۱۳۵ کاوا ۶ سیلندر توربو اینترکولر موتورسازان کد ۶۰۰۶۵۹، تحویل فوری همراه با خدمات نصب و راه‌اندازی رایگان.",
     isFeatured: true,
     isActive: false, // Draft mode per mandate
     specifications: [
@@ -346,11 +413,11 @@ export const CATALOG_PRODUCTS: ProductSeedItem[] = [
       { standardFeature: "speed", value: "1500", unit: "RPM", isNumeric: true },
       { standardFeature: "coolingType", value: "آب‌خنک با رادیاتور گرمسیری هوی‌دیوتی مدار بسته و اینترکولر", isNumeric: false },
       { standardFeature: "weight", value: "1500", unit: "kg", isNumeric: true },
+      { standardFeature: "custom", customLabel: "کد محصول / سفارش", value: "600659", isNumeric: false },
+      { standardFeature: "custom", customLabel: "شرح تجهیزات", value: "موتور ۱۳۵ KVA با ژنراتور و تابلو برق اتوماتیک", isNumeric: false },
+      { standardFeature: "custom", customLabel: "توان اضطراری (Standby)", value: "135", unit: "kVA", isNumeric: true },
       { standardFeature: "custom", customLabel: "کد سفارش ژنراتور اتوماتیک", value: "31600659", isNumeric: false },
-      { standardFeature: "custom", customLabel: "کد سفارش ژنراتور دستی", value: "31600656", isNumeric: false },
-      { standardFeature: "custom", customLabel: "کد فاکتور رسمی / انبار", value: "600652 (انبار ۸۵۴ هزاره کالا)", isNumeric: false },
       { standardFeature: "custom", customLabel: "وضعیت تأمین و تحویل", value: "موجود در انبار هزاره کالا (تحویل فوری)", isNumeric: false },
-      { standardFeature: "custom", customLabel: "توان دائم (Prime Power)", value: "122", unit: "kVA", isNumeric: true },
       { standardFeature: "custom", customLabel: "تعداد سیلندر و سیستم تنفس", value: "۶ سیلندر خطی توربو اینترکولر", isNumeric: false },
       { standardFeature: "custom", customLabel: "حجم جابجایی موتور", value: "6.0", unit: "L", isNumeric: true },
       { standardFeature: "custom", customLabel: "ظرفیت باک سوخت", value: "220", unit: "L", isNumeric: true },
@@ -358,22 +425,30 @@ export const CATALOG_PRODUCTS: ProductSeedItem[] = [
     ],
   },
 
-  // ── 10. Generator: 6DTI120G-216UFA (150 kVA Standby / 135 kVA Prime) ──
+  // ── 10. Generator: 6DTI120G-216UFA (150 kVA Standby) ──
   {
-    title: "موتور ژنراتور دیزلی ۶ سیلندر ۱۵۰ کاوا موتورسازان (مدل 6DTI120G-216UFA)",
+    title: "موتور ژنراتور دیزلی ۱۵۰ کاوا ۶ سیلندر موتورسازان (مدل 6DTI120G-216UFA با تابلو برق اتوماتیک)",
     slug: "generator-6dti120g-216ufa-150kva",
     category: "generators",
     order: 100,
+    productCode: "600669",
+    price: 2889480000,
+    priceUnit: "toman",
+    callForPrice: false,
+    priceIncludesVat: true,
+    freeSetupCities: "آبادان و خرمشهر",
+    warranty: "دارای گارانتی و خدمات پس از فروش رسمی شرکت ماشین‌سازی تبریز",
+    commercialTerms: GENERATOR_COMMERCIAL_TERMS,
     shortDescription:
-      "دیزل ژنراتور ۱۵۰ کاوا استندبای / ۱۳۵ کاوا دائم (۱۲۰ کیلووات) مجهز به موتور دیزل ۶ سیلندر ارتقایافته موتورسازان MTI660A-181GD، قدرتمندترین دیزل ژنراتور رده موتورسازان.",
+      "قدرتمندترین دیزل ژنراتور رده موتورسازان، ۱۵۰ کاوا (توان اضطراری ۱۵۰ KVA) مجهز به موتور ۶ سیلندر توربو اینترکولر با ژنراتور و تابلو برق اتوماتیک (کد کالا: ۶۰۰۶۶۹).",
     fullDescriptionParagraphs: [
-      "دیزل ژنراتور سنگین مدل 6DTI120G-216UFA مجهز به قدرتمندترین موتور ۶ سیلندر توربو اینترکولر موتورسازان تبریز مدل MTI660A-181GD با کد قطعه ۳۱۶۰۰۶۶۵ است. این مدل بالاترین توان خروجی در میان خانواده دیزل ژنراتورهای موتورسازان را به ارمغان می‌آورد.",
-      "دستگاه دارای توان اضطراری (Standby) معادل ۱۵۰ کاوا (۱۲۰ کیلووات) و توان مداوم کاری (Prime) برابر ۱۳۵ کاوا (۱۰۸ کیلووات) در فرکانس ۵۰ هرتز و دور ۱۵۰۰ دور بر دقیقه است.",
-      "موتور ۶ لیتری با رادیاتور سایز بزرگ آلومینیومی/مسی برای مقاومت در دمای هوای بالای ۵۰ درجه سانتی‌گراد مناطق نفت‌خیز جنوب طراحی شده است. مجهز به تابلو کنترل تمام دیجیتال با قابلیت پارالل شدن و پایش از راه دور.",
+      "دیزل ژنراتور ردیف ۲۶ کارخانه‌ای مدل 6DTI120G-216UFA (کد کالا: ۶۰۰۶۶۹) مجهز به قدرتمندترین موتور ۶ سیلندر توربو اینترکولر موتورسازان تبریز مدل MTI660A-181GD به همراه ژنراتور سنکرون و تابلو برق اتوماتیک است.",
+      "توان اضطراری (Standby) دستگاه ۱۵۰ کاوا (۱۲۰ کیلووات) است. این مدل بالاترین توان خروجی در میان خانواده دیزل ژنراتورهای موتورسازان را به ارمغان می‌آورد.",
+      "موتور ۶ لیتری با رادیاتور سایز بزرگ برای مقاومت در دمای هوای بالای ۵۰ درجه سانتی‌گراد مناطق نفت‌خیز جنوب طراحی شده و مجهز به تابلو کنترل تمام دیجیتال اضطراری می‌باشد.",
     ],
-    metaTitle: "دیزل ژنراتور ۱۵۰ کاوا موتورسازان 6DTI120G-216UFA | هزاره کالا",
+    metaTitle: "دیزل ژنراتور ۱۵۰ کاوا موتورسازان کد 600669 با تابلو اتوماتیک | هزاره کالا",
     metaDescription:
-      "دیزل ژنراتور ۱۵۰ کاوا (۱۳۵ کاوا پرایم) با موتور موتورسازان MTI660A-181GD، رادیاتور گرمسیری سایز بزرگ، مناسب پالایشگاه‌ها، بیمارستان‌ها و صنایع بزرگ.",
+      "قیمت و مشخصات فنی دیزل ژنراتور ۱۵۰ کاوا موتورسازان با تابلو برق اتوماتیک کد ۶۰۰۶۶۹، تست و راه‌اندازی رایگان در آبادان و خرمشهر.",
     isFeatured: true,
     isActive: false,
     specifications: [
@@ -383,14 +458,14 @@ export const CATALOG_PRODUCTS: ProductSeedItem[] = [
       { standardFeature: "speed", value: "1500", unit: "RPM", isNumeric: true },
       { standardFeature: "coolingType", value: "آب‌خنک با رادیاتور گرمسیری هوی‌دیوتی سایز بزرگ", isNumeric: false },
       { standardFeature: "weight", value: "1500", unit: "kg", isNumeric: true },
+      { standardFeature: "custom", customLabel: "کد محصول / سفارش", value: "600669", isNumeric: false },
+      { standardFeature: "custom", customLabel: "شرح تجهیزات", value: "موتور ۱۵۰ KVA با ژنراتور و تابلو برق اتوماتیک", isNumeric: false },
+      { standardFeature: "custom", customLabel: "توان اضطراری (Standby)", value: "150", unit: "kVA", isNumeric: true },
       { standardFeature: "custom", customLabel: "کد سفارش ژنراتور اتوماتیک", value: "31600669", isNumeric: false },
-      { standardFeature: "custom", customLabel: "کد سفارش ژنراتور دستی", value: "31600668", isNumeric: false },
-      { standardFeature: "custom", customLabel: "توان دائم (Prime Power)", value: "135", unit: "kVA (108 kW)", isNumeric: true },
       { standardFeature: "custom", customLabel: "تعداد سیلندر و سیستم تنفس", value: "۶ سیلندر خطی توربو اینترکولر", isNumeric: false },
       { standardFeature: "custom", customLabel: "حجم جابجایی موتور", value: "6.0", unit: "L", isNumeric: true },
       { standardFeature: "custom", customLabel: "ظرفیت باک سوخت", value: "220", unit: "L", isNumeric: true },
       { standardFeature: "custom", customLabel: "ابعاد دستگاه (L x W x H)", value: "2350 x 950 x 1550", unit: "mm", isNumeric: false },
-      { standardFeature: "custom", customLabel: "وضعیت تأمین و تحویل", value: "قابل سفارش / ساخت سفارشی", isNumeric: false },
     ],
   },
 
