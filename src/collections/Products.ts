@@ -377,9 +377,9 @@ export const Products: CollectionConfig = {
               type: "text",
               label: "عنوان سئو (Meta Title)",
               admin: {
-                description: "اگه خالی باشه، نام محصول استفاده میشه. حداکثر ۶۰ کاراکتر.",
+                description: "اگه خالی باشه، نام محصول استفاده میشه. حداکثر ۱۰۰ کاراکتر.",
               },
-              maxLength: 70,
+              maxLength: 100,
             },
             {
               name: "metaDescription",
