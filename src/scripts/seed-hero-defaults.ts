@@ -33,41 +33,46 @@ export async function seedHeroDefaults() {
 
   console.log('تعداد اسلایدهای موجود:', existingSlides.length);
 
+  const forceOverwrite = process.argv.includes('--force');
+
   const defaultCopies = [
     {
-      badge: 'بیش از ۷ سال تجربه در صنعت پمپ‌سازی',
-      titleLine1: 'طراحی و ساخت',
-      titleHighlight: 'پمپ‌های صنعتی بزرگ',
-      titleLine3: 'برای حیاتی‌ترین صنایع ایران',
+      title: 'پمپ‌های خودمکش دیزلی و پکیج‌های پرتابل صنعتی',
+      badge: 'ساخت ایران • استانداردهای API 610 و ISO 5199',
+      titleLine1: 'طراحی و ساخت تخصصی',
+      titleHighlight: 'پمپ‌های خودمکش دیزلی و پکیج‌های پرتابل صنعتی',
+      titleLine3: 'دبی تا ۶۰۰ مترمکعب بر ساعت و سامانه وت‌بلاست بدون غبار',
       description:
-        'هزاره کالا با تکیه بر دانش فنی پیشرفته، تیم مهندسی متخصص و تجهیزات مدرن، پمپ‌های سانتریفیوژ، پیستونی، خودمکش و دنده‌ای را برای صنایع نفت، گاز، پتروشیمی و نیروگاهی تولید می‌کند.',
-      primaryCtaText: 'مشاهده محصولات',
+        'تولید پمپ‌های خودمکش تمام‌اتوماتیک ۴ تا ۸ اینچ، دیزل‌پمپ دنده‌ای پرتابل سایلنت و دستگاه‌های وت‌بلاست صنعتی؛ طراحی‌شده برای پالایشگاه‌ها، پتروشیمی‌ها و عملیات اضطراری.',
+      primaryCtaText: 'مشاهده کاتالوگ محصولات',
       primaryCtaLink: '/products',
-      secondaryCtaText: 'درخواست مشاوره',
+      secondaryCtaText: 'استعلام قیمت و مشاوره',
       secondaryCtaLink: '/contact',
     },
     {
-      badge: 'تجهیزات سنگین و پیشرفته کارخانه آبادان',
-      titleLine1: 'ماشین‌کاری فوق‌سنگین CNC',
-      titleHighlight: 'تراشکاری قطعات تا ۲۰ تن و طول ۶ متر',
-      titleLine3: 'با بالاترین دقت و استانداردهای صنعتی',
+      title: 'دیزل‌ژنراتور و ژنراتور گازسوز موتورسازان تبریز',
+      badge: 'عرضه رسمی با تابلو اتوماتیک • تحویل فوری از انبار',
+      titleLine1: 'دیزل‌ژنراتور و ژنراتور گازسوز',
+      titleHighlight: 'موتورسازان تبریز ۴۵ تا ۱۵۰ کاوا',
+      titleLine3: 'گارانتی رسمی و راه‌اندازی رایگان در آبادان و خرمشهر',
       description:
-        'کارگاه تخصصی ماشین‌کاری با دستگاه‌های سنگین‌تراش تا قطر ۱.۸ متر، فرز ۴ محوره CNC تا ۱۲ تن، وایرکات و سوراخ‌کاری رادیال با بازوی ۴ متر.',
-      primaryCtaText: 'مشاهده توانمندی‌ها',
-      primaryCtaLink: '/capabilities',
-      secondaryCtaText: 'مشاوره مهندسی',
+        'عرضه مستقیم انواع دیزل‌ژنراتورهای ۴ و ۶ سیلندر و ژنراتور گازسوز ۵۵ کاوا موتورسازان با کانوپی سایلنت، تابلو برق اتوماتیک، قیمت شفاف با ارزش افزوده و خدمات پس از فروش رسمی.',
+      primaryCtaText: 'لیست قیمت ژنراتورها',
+      primaryCtaLink: '/products?category=generators',
+      secondaryCtaText: 'درخواست پیش‌فاکتور',
       secondaryCtaLink: '/contact',
     },
     {
-      badge: 'واحد مبدل‌شاپ و ژنراتورهای صنعتی',
-      titleLine1: 'ساخت و اورهال مبدل‌های حرارتی',
-      titleHighlight: 'و پکیج‌های دیزل ژنراتور موتورسازان',
-      titleLine3: 'توان ۲۵ الی ۱۵۰ کاوا با تحویل فوری',
+      title: 'ماشین‌کاری فوق‌سنگین CNC و گزارش ویژه صدا و سیما',
+      badge: 'کارخانه مجهز منطقه آزاد اروند • پوشش ویژه صدا و سیما',
+      titleLine1: 'ماشین‌کاری فوق‌سنگین CNC و مبدل‌شاپ',
+      titleHighlight: 'بومی‌سازی تجهیزات استراتژیک نفت، گاز و پتروشیمی',
+      titleLine3: 'تراشکاری تا ۲۰ تن، تست هیدرواستاتیک و مهندسی معکوس',
       description:
-        'طراحی و ریتوب مبدل‌های پوسته و لوله، نورد ورق تا ضخامت ۶۰ میلی‌متر، ساخت مخازن تحت فشار و عرضه انواع دیزل ژنراتور و موتورهای صنعتی موتورسازان تبریز.',
-      primaryCtaText: 'درخواست استعلام قیمت',
-      primaryCtaLink: '/contact',
-      secondaryCtaText: 'کاتالوگ توانمندی‌ها',
+        'از تراشکاری سنگین قطعات تا ۶ متر و ساخت و ریتوب مبدل‌های پوسته و لوله تا ایستگاه تست هیدرولیک؛ گزارش اختصاصی رسانه ملی از خطوط تولید کارخانه آبادان را ببینید.',
+      primaryCtaText: 'مشاهده گزارش و گالری',
+      primaryCtaLink: '/gallery?album=national-tv-interview',
+      secondaryCtaText: 'توانمندی‌های کارخانه',
       secondaryCtaLink: '/capabilities',
     },
   ];
@@ -77,15 +82,16 @@ export async function seedHeroDefaults() {
     const copy = defaultCopies[idx] || defaultCopies[0];
     return {
       ...slide,
-      badge: slide.badge || copy.badge,
-      titleLine1: slide.titleLine1 || copy.titleLine1,
-      titleHighlight: slide.titleHighlight || copy.titleHighlight,
-      titleLine3: slide.titleLine3 || copy.titleLine3,
-      description: slide.description || copy.description,
-      primaryCtaText: slide.primaryCtaText || copy.primaryCtaText,
-      primaryCtaLink: slide.primaryCtaLink || copy.primaryCtaLink,
-      secondaryCtaText: slide.secondaryCtaText || copy.secondaryCtaText,
-      secondaryCtaLink: slide.secondaryCtaLink || copy.secondaryCtaLink,
+      title: forceOverwrite ? copy.title : slide.title || copy.title,
+      badge: forceOverwrite ? copy.badge : slide.badge || copy.badge,
+      titleLine1: forceOverwrite ? copy.titleLine1 : slide.titleLine1 || copy.titleLine1,
+      titleHighlight: forceOverwrite ? copy.titleHighlight : slide.titleHighlight || copy.titleHighlight,
+      titleLine3: forceOverwrite ? copy.titleLine3 : slide.titleLine3 || copy.titleLine3,
+      description: forceOverwrite ? copy.description : slide.description || copy.description,
+      primaryCtaText: forceOverwrite ? copy.primaryCtaText : slide.primaryCtaText || copy.primaryCtaText,
+      primaryCtaLink: forceOverwrite ? copy.primaryCtaLink : slide.primaryCtaLink || copy.primaryCtaLink,
+      secondaryCtaText: forceOverwrite ? copy.secondaryCtaText : slide.secondaryCtaText || copy.secondaryCtaText,
+      secondaryCtaLink: forceOverwrite ? copy.secondaryCtaLink : slide.secondaryCtaLink || copy.secondaryCtaLink,
     };
   });
 
